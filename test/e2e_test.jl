@@ -59,14 +59,14 @@ using LowLevel
 
     @testset "Round-trip consistency: guardian degrades and recovers" begin
         g = KernelGuardian("e2e_status"; retry_delay_ms=0)
-        @test g.status === :active
+        @test g.status === :Healthy
         @test monitor_kernel(g, () -> [1] + [2]) == [3]
-        @test g.status === :active
+        @test g.status === :Healthy
         @test monitor_kernel(g, () -> error("fault")) === nothing
-        @test g.status === :degraded
+        @test g.status === :Degraded
         @test length(g.failure_log) == g.max_retries
         @test monitor_kernel(g, () -> [1] + [2]) == [3]
-        @test g.status === :active
+        @test g.status === :Healthy
     end
 
 end

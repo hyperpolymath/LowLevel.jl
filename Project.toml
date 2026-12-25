@@ -14,7 +14,9 @@ SiliconCore = "01a11d29-d88c-832a-9ded-976af4b7dc75"
 [compat]
 AcceleratorGate = "0.1"
 HardwareResilience = "0.1"
+Libdl = "1"
 SiliconCore = "0.1"
+Test = "1"
 julia = "1.10"
 
 [extras]
